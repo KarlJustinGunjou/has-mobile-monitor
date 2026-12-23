@@ -1,0 +1,11 @@
+import {SimulationController} from '../js/simulation/simulation-controller.js';
+import {MonitoringProcessor} from '../js/monitoring/processor.js';
+const processor=new MonitoringProcessor();
+const controller=new SimulationController({processor});
+controller.startStress();
+console.log('started',controller.getState().mode,controller.getState().sequence,processor.last.timestamp);
+await new Promise(resolve=>setTimeout(resolve,11200));
+const state=controller.getState();
+console.log('after ~11.2s',state.mode,state.environment.scenario,'sequence',state.sequence,'generated',state.generated,'accepted',state.accepted,'timer',state.timerActive,'result',state.latestResult.outcome);
+if(state.mode!=='STRESS_TEST'||state.accepted<3||state.sequence<3||state.latestResult.outcome!=='VALID')process.exitCode=1;
+controller.stop();
