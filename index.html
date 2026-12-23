@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222a37">
+  <title>H.A.S. Monitor | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand brand-link" href="index.html" aria-label="Refresh this page"><strong>H.A.S.MONITOR</strong><small>Version 1.0 (static reconstruction)</small></a>
+      <div class="header-actions">
+        <div class="simulate-wrap" id="simulateWrap">
+          <button class="simulate-button" id="simulateButton" type="button" aria-expanded="false" aria-controls="simulationMenu" aria-haspopup="true">SIMULATE</button>
+          <div class="simulation-menu" id="simulationMenu" hidden role="group" aria-label="Simulation modes (not implemented)">
+            <button type="button" id="realisticModeButton" aria-pressed="false">REALISTIC DATA ALGO</button>
+            <button type="button" id="stressModeButton" aria-pressed="false">STRESS TEST</button>
+            <button type="button" id="highTempButton" aria-pressed="false">HIGH TEMP</button>
+            <button type="button" id="lowTempButton" aria-pressed="false">LOW TEMP</button>
+            <button type="button" id="acidicButton" aria-pressed="false">ACIDIC</button>
+            <button type="button" id="alkalineButton" aria-pressed="false">ALKALINE</button>
+            <button type="button" id="ecHighButton" aria-pressed="false">EC HIGH</button>
+            <button type="button" id="ecLowButton" aria-pressed="false">EC LOW</button>
+            <button type="button" id="fastForwardButton" class="fast-forward-button" disabled aria-pressed="false">FAST FORWARD ×2</button><span class="menu-note">Select one simulation mode</span>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">LIGHT</button>
+      <a class="info-link" href="about.html" aria-label="Open About page">i</a>
+      </div>
+    </header>
+    <main class="dashboard">
+      <section class="overall" aria-label="Overall system status">
+        <div class="overall-status" id="overallStatus">UNAVAILABLE</div>
+        <div class="action-panel"><strong id="actionMessage">CHECK MONITORING CONNECTION</strong>
+          <svg class="thumb-icon" id="statusIcon" hidden viewBox="0 0 64 64" aria-hidden="true"><path fill="#17aa58" d="M22 28h-9v29h9V28Zm6 28h20c4 0 7-3 7-7 0-2-1-3-2-4 3-2 4-6 1-9 3-3 2-8-2-10H39l3-13c1-6-4-9-8-7l-2 7-10 16v24c2 2 4 3 6 3Z"/></svg>
+        </div>
+      </section>
+      <section class="parameters" aria-label="Water quality measurements (static example)">
+        <article class="parameter-card"><h2>EC</h2><div class="reading" id="valueEc">--</div><strong class="parameter-state" id="conditionEc">UNAVAILABLE</strong><div class="card-foot"><small>Last Updated:</small><time id="timeEc">--</time></div><div class="green-bar" id="barEc"></div></article>
+        <article class="parameter-card"><h2>pH</h2><div class="reading" id="valuePh">--</div><strong class="parameter-state" id="conditionPh">UNAVAILABLE</strong><div class="card-foot"><small>Last Updated:</small><time id="timePh">--</time></div><div class="green-bar" id="barPh"></div></article>
+        <article class="parameter-card"><h2>Temperature</h2><div class="reading" id="valueTemperature">--</div><strong class="parameter-state" id="conditionTemperature">UNAVAILABLE</strong><div class="card-foot"><small>Last Updated:</small><time id="timeTemperature">--</time></div><div class="green-bar" id="barTemperature"></div></article>
+      </section>
+      <section class="feeding" aria-label="Auto feeding example (not active)"><div class="section-title-row"><h2>AUTO FEEDING</h2><small>SCHEDULE EXAMPLE<br>NOT LIVE</small></div><div class="feed-entries"><div class="feed-entry"><span class="feed-symbol" aria-hidden="true">☀</span><time>07:00</time><strong class="done">DONE</strong></div><div class="feed-entry"><span class="feed-symbol sunset" aria-hidden="true">◕</span><time>16:00</time><strong class="pending">Pending</strong></div></div></section>
+      <section class="logs" aria-label="Recent logs"><h2>RECENT LOGS</h2><div class="logs-panel"><table><thead><tr><th>index</th><th>timestamp</th><th>source</th><th>status</th><th><span class="sr-only">indicator</span></th></tr></thead><tbody id="logBody"></tbody></table></div></section>
+      <p class="prototype-note"><span id="monitorNote">NO CURRENT MEASUREMENTS · PROVISIONAL TEST CONFIG</span></p>
+    </main>
+  </div>
+</body>
+</html>
