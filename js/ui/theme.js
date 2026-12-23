@@ -1,0 +1,4 @@
+const KEY='HAS_MONITOR_THEME';
+export function readTheme(storage){try{return storage?.getItem(KEY)==='light'?'light':'dark';}catch{return 'dark';}}
+export function applyTheme(doc,theme){const next=theme==='light'?'light':'dark';doc.documentElement.dataset.theme=next;const button=doc.getElementById('themeToggle');if(button){button.textContent=next==='dark'?'LIGHT':'DARK';button.setAttribute('aria-label',`Switch to ${next==='dark'?'light':'dark'} mode`);button.setAttribute('aria-pressed',String(next==='light'));}return next;}
+export function initTheme(doc,storage=globalThis.localStorage,onChange=()=>{}){let current=applyTheme(doc,readTheme(storage));const button=doc.getElementById('themeToggle');button?.addEventListener('click',()=>{current=applyTheme(doc,current==='dark'?'light':'dark');try{storage?.setItem(KEY,current);}catch{}onChange(current);});return current;}
